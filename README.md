@@ -1,62 +1,197 @@
-SimpleRNN for IMDb Sentiment Analysis
+.
+
+🎬 IMDb Sentiment Analysis using SimpleRNN
 📌 Project Overview
-This project demonstrates how to build and train a Simple Recurrent Neural Network (SimpleRNN) using TensorFlow and Keras to perform sentiment analysis on the IMDb movie review dataset. The goal is to classify movie reviews as either positive or negative.
+
+This project demonstrates how to build and train a Simple Recurrent Neural Network (SimpleRNN) using TensorFlow and Keras to perform sentiment analysis on movie reviews from the IMDb dataset.
+
+The goal of the model is to classify movie reviews as either:
+
+👍 Positive
+👎 Negative
+
+Recurrent Neural Networks are particularly effective for Natural Language Processing (NLP) tasks because they process sequential data and capture contextual relationships between words.
 
 📊 Dataset
-The project uses the IMDb movie review dataset, which comes pre-loaded with TensorFlow Keras. It consists of 25,000 training samples and 25,000 testing samples. Each sample is a sequence of integers representing words in a movie review, where words are indexed by their overall frequency in the dataset. Only the top vocab_size (10,000) most frequent words are considered.
 
-Reviews are preprocessed by padding them to a fixed max_length of 200 words to ensure uniform input size for the RNN model.
+The project uses the IMDb Movie Review Dataset, which is available directly in TensorFlow Keras.
+
+Dataset Details
+Property	Value
+Training Samples	25,000
+Testing Samples	25,000
+Vocabulary Size	10,000 most frequent words
+Input Type	Integer encoded sequences
+
+Each review is represented as a sequence of integers, where each integer corresponds to a word index in the dataset vocabulary.
+
+Preprocessing
+
+Reviews are standardized using padding to ensure all sequences have the same length.
+
+max_length = 200
+
+This ensures that every review fed into the model has a consistent input size.
 
 ⚙️ Methodology
-1. Data Loading and Preprocessing
-The IMDb dataset is loaded using imdb.load_data() with a specified vocab_size.
-Review sequences (x_train, x_test) are padded to a max_length of 200 using pad_sequences().
-2. Model Architecture
-A Sequential Keras model is constructed with the following layers:
+1️⃣ Data Loading and Preprocessing
 
-Embedding Layer: Converts word indices into dense vectors of fixed size (32 dimensions in this case). Input vocab_size and input_length are specified.
-SimpleRNN Layer: A recurrent layer with 32 units. In the improved version, dropout=0.2 and recurrent_dropout=0.2 are added to mitigate overfitting.
-Dense Layer: A final fully connected layer with a single unit and sigmoid activation for binary classification (positive/negative sentiment).
-3. Model Compilation and Training
-Compilation: The model is compiled with the adam optimizer, binary_crossentropy loss function (suitable for binary classification), and accuracy as a metric.
-Training: The model is trained using model.fit() on the training data (x_train, y_train).
-Initial Training: Trained for 5 epochs with a batch_size of 64 and a validation_split of 0.2.
-Improved Training: Trained for 10 epochs (or until early stopping) with dropout and recurrent_dropout added to the SimpleRNN layer. EarlyStopping callback is used to monitor val_loss with a patience of 2, stopping training if validation loss does not improve for 2 consecutive epochs.
-4. Evaluation and Visualization
-The training history (accuracy and validation accuracy) is plotted using matplotlib to visualize model performance over epochs.
+The dataset is loaded using TensorFlow's built-in IMDb loader.
+
+Key preprocessing steps:
+
+Load dataset using imdb.load_data()
+Limit vocabulary to the 10,000 most frequent words
+Pad sequences to a fixed length using:
+pad_sequences()
+
+This ensures the input sequences have consistent dimensions for the RNN model.
+
+2️⃣ Model Architecture
+
+A Sequential Neural Network is created using Keras.
+
+Model Layers
+1️⃣ Embedding Layer
+
+Transforms word indices into dense vector representations.
+
+Vocabulary Size: 10,000
+Embedding Dimension: 32
+
+This layer converts discrete word indices into continuous word embeddings.
+
+2️⃣ SimpleRNN Layer
+
+Processes the sequential data and captures dependencies between words.
+
+Parameters used:
+
+32 RNN units
+dropout = 0.2
+recurrent_dropout = 0.2
+
+These dropout techniques help reduce overfitting.
+
+3️⃣ Dense Output Layer
+
+A fully connected output layer used for classification.
+
+Units: 1
+Activation: Sigmoid
+
+The sigmoid function outputs a probability between 0 and 1, representing the likelihood of positive sentiment.
+
+🧠 Model Training
+Compilation
+
+The model is compiled using:
+
+Optimizer: Adam
+Loss Function: Binary Crossentropy
+Metric: Accuracy
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+Training Configuration
+Initial Model
+Epochs: 5
+Batch Size: 64
+Validation Split: 0.2
+Improved Model
+
+Enhancements added:
+
+Dropout
+Recurrent Dropout
+EarlyStopping
+
+Early stopping monitors validation loss and stops training when improvement stops.
+
+patience = 2
+
+This prevents the model from overfitting.
+
 📈 Results
 Initial Model Performance
-Epoch 1/5: Accuracy: ~0.71, Validation Accuracy: ~0.81
-Epoch 3/5: Accuracy: ~0.91, Validation Accuracy: ~0.85
-Epoch 5/5: Accuracy: ~0.96, Validation Accuracy: ~0.83 (showing signs of overfitting as validation accuracy started to decrease while training accuracy increased significantly).
-Improved Model Performance (with Dropout and Early Stopping)
-The improved model with dropout layers and early stopping shows a more stable training process.
-Epoch 1/10: Accuracy: ~0.51, Validation Accuracy: ~0.56
-Epoch 8/10: Accuracy: ~0.75, Validation Accuracy: ~0.69
-Epoch 10/10: Accuracy: ~0.80, Validation Accuracy: ~0.72
-The EarlyStopping callback helps prevent overfitting by monitoring val_loss and stopping training when improvement ceases. This leads to a more generalized model, albeit with potentially lower peak training accuracy compared to the overfitted model.
+Epoch	Training Accuracy	Validation Accuracy
+1	~0.71	~0.81
+3	~0.91	~0.85
+5	~0.96	~0.83
+
+⚠️ Observation:
+Training accuracy increased significantly while validation accuracy slightly dropped, indicating overfitting.
+
+Improved Model Performance
+
+After applying dropout and early stopping, the model became more stable.
+
+Epoch	Training Accuracy	Validation Accuracy
+1	~0.51	~0.56
+8	~0.75	~0.69
+10	~0.80	~0.72
+Key Improvement
+Reduced overfitting
+Better generalization to unseen data
+📊 Model Training Visualization
+
+Training and validation performance are visualized using Matplotlib.
+
+Plots include:
+
+Training Accuracy vs Epochs
+Validation Accuracy vs Epochs
+
+These graphs help evaluate model learning behavior.
+
 🛠️ Technologies Used
-Python
-numpy (for numerical operations)
-pandas (though not explicitly used for DataFrame operations in the sentiment analysis core, often used in data science projects)
-tensorflow (for building and training the neural network)
-keras (high-level API for TensorFlow)
-matplotlib (for plotting training history)
-▶️ How to Run the Notebook
-Clone the repository:
-
-git clone <repo-link> # Replace with the actual repository link
-cd <repo-name>
-Install dependencies:
-
+Technology	Purpose
+Python	Programming language
+NumPy	Numerical operations
+TensorFlow	Deep learning framework
+Keras	High-level API for neural networks
+Matplotlib	Data visualization
+Pandas	Data manipulation (optional support)
+▶️ How to Run the Project
+1️⃣ Clone the Repository
+git clone https://github.com/yourusername/imdb-sentiment-rnn.git
+cd imdb-sentiment-rnn
+2️⃣ Install Dependencies
 pip install -r requirements.txt
-Open and run: Open the .ipynb file in Google Colab or Jupyter Notebook and run all cells.
+3️⃣ Run the Notebook
+
+Open the notebook in:
+
+Google Colab
+Jupyter Notebook
+JupyterLab
+
+Then run all cells sequentially.
 
 📂 Project Structure
-This project consists of a single Jupyter notebook (.ipynb file) containing all the code for data loading, preprocessing, model definition, training, and evaluation.
-
+imdb-sentiment-rnn
+│
+├── imdb_sentiment_rnn.ipynb
+├── requirements.txt
+└── README.md
 🤝 Contributing
-Contributions are welcome! Please feel free to open issues or submit pull requests.
 
+Contributions are welcome!
+
+If you would like to improve this project:
+
+Fork the repository
+Create a new branch
+Make your changes
+Submit a pull request
 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+
+This project is licensed under the MIT License.
+
+See the LICENSE file for more details.
+
+👨‍💻 Author
+
+Your Name: Sankalp Shukla
