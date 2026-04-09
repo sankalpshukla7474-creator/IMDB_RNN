@@ -1,5 +1,3 @@
-.
-
 🎬 IMDb Sentiment Analysis using SimpleRNN
 📌 Project Overview
 
