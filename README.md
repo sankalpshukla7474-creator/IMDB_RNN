@@ -1,51 +1,53 @@
-🎬 IMDb Sentiment Analysis using SimpleRNN
-📌 Project Overview
+# 🎬 IMDb Sentiment Analysis using SimpleRNN
 
-This project demonstrates how to build and train a Simple Recurrent Neural Network (SimpleRNN) using TensorFlow and Keras to perform sentiment analysis on movie reviews from the IMDb dataset.
+## 📌 Project Overview
+
+This project demonstrates how to build and train a **Simple Recurrent Neural Network (SimpleRNN)** using **TensorFlow and Keras** to perform sentiment analysis on movie reviews from the IMDb dataset.
 
 The goal of the model is to classify movie reviews as either:
 
-👍 Positive
-👎 Negative
+- 👍 **Positive**
+- 👎 **Negative**
 
-Recurrent Neural Networks are particularly effective for Natural Language Processing (NLP) tasks because they process sequential data and capture contextual relationships between words.
+Recurrent Neural Networks are particularly effective for **Natural Language Processing (NLP)** tasks because they process sequential data and capture contextual relationships between words.
 
-📊 Dataset
+---
 
-The project uses the IMDb Movie Review Dataset, which is available directly in TensorFlow Keras.
+# 📊 Dataset
 
-Dataset Details
-Property	Value
-Training Samples	25,000
-Testing Samples	25,000
-Vocabulary Size	10,000 most frequent words
-Input Type	Integer encoded sequences
+The project uses the **IMDb Movie Review Dataset**, which is available directly in **TensorFlow Keras**.
 
-Each review is represented as a sequence of integers, where each integer corresponds to a word index in the dataset vocabulary.
+## Dataset Details
 
-Preprocessing
+| Property | Value |
+|--------|--------|
+| Training Samples | 25,000 |
+| Testing Samples | 25,000 |
+| Vocabulary Size | 10,000 most frequent words |
+| Input Type | Integer encoded sequences |
+
+Each review is represented as a **sequence of integers**, where each integer corresponds to a word index in the dataset vocabulary.
+
+### Preprocessing
 
 Reviews are standardized using padding to ensure all sequences have the same length.
 
-max_length = 200
-
-This ensures that every review fed into the model has a consistent input size.
-
+```python
 ⚙️ Methodology
 1️⃣ Data Loading and Preprocessing
 
 The dataset is loaded using TensorFlow's built-in IMDb loader.
 
-Key preprocessing steps:
-
-Load dataset using imdb.load_data()
+Key preprocessing steps
+Load dataset using:
+imdb.load_data()
 Limit vocabulary to the 10,000 most frequent words
-Pad sequences to a fixed length using:
+Pad sequences to fixed length using:
 pad_sequences()
 
 This ensures the input sequences have consistent dimensions for the RNN model.
 
-2️⃣ Model Architecture
+🧠 Model Architecture
 
 A Sequential Neural Network is created using Keras.
 
@@ -119,7 +121,8 @@ Epoch	Training Accuracy	Validation Accuracy
 3	~0.91	~0.85
 5	~0.96	~0.83
 
-⚠️ Observation:
+⚠️ Observation
+
 Training accuracy increased significantly while validation accuracy slightly dropped, indicating overfitting.
 
 Improved Model Performance
@@ -130,7 +133,7 @@ Epoch	Training Accuracy	Validation Accuracy
 1	~0.51	~0.56
 8	~0.75	~0.69
 10	~0.80	~0.72
-Key Improvement
+Key Improvements
 Reduced overfitting
 Better generalization to unseen data
 📊 Model Training Visualization
@@ -192,4 +195,4 @@ See the LICENSE file for more details.
 
 👨‍💻 Author
 
-Your Name: Sankalp Shukla
+Sankalp Shukla
